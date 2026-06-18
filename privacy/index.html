@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade — CT Hammes</title>
+    <style>
+        :root {
+            --primary: #DC2626;
+            --text: #1E293B;
+            --secondary: #64748B;
+            --bg: #FAFCFF;
+            --surface: #FFFFFF;
+            --border: #E2E8F0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; }
+        h1 { color: var(--primary); margin: 0 0 4px; font-size: 1.75rem; }
+        .updated { color: var(--secondary); font-size: 0.875rem; }
+        h2 { color: var(--text); margin-top: 32px; font-size: 1.25rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        h3 { color: var(--text); font-size: 1rem; margin-top: 20px; }
+        p, li { font-size: 0.95rem; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #F8FAFC; color: var(--secondary); font-weight: 600; }
+        code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+        a { color: var(--primary); }
+        footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--secondary); font-size: 0.85rem; text-align: center; }
+        ul.no-bullet { list-style: none; padding-left: 0; }
+        ul.no-bullet li::before { content: "❌ "; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Política de Privacidade — CT Hammes</h1>
+            <div class="updated">Última atualização: 12 de junho de 2026</div>
+        </header>
+
+        <p>Esta política descreve como o aplicativo <strong>CT Hammes</strong> ("App") coleta, usa e protege dados pessoais dos seus usuários (funcionários da <strong>Transportadora Hammes Ltda</strong> e parceiros autorizados).</p>
+        <p>O App é uma ferramenta <strong>interna de uso corporativo</strong> — não é aberto ao público em geral. Integra-se ao sistema web <em>Central de Operações Hammes</em> para gestão de motoristas, veículos, manutenção e formulários operacionais.</p>
+
+        <h2>1. Quem somos</h2>
+        <ul>
+            <li><strong>Controlador:</strong> Transportadora Hammes Ltda</li>
+            <li><strong>Contato:</strong> <a href="mailto:centraldeophammes@gmail.com">centraldeophammes@gmail.com</a></li>
+            <li><strong>Encarregados (DPOs):</strong> Arthur Lopes e Lucas Dornelles — TI</li>
+        </ul>
+
+        <h2>2. Quais dados coletamos</h2>
+        <h3>2.1 Dados que você fornece</h3>
+        <ul>
+            <li>E-mail e senha (Firebase Authentication)</li>
+            <li>Nome completo (registrado no perfil pelo administrador)</li>
+            <li>Foto de perfil (opcional)</li>
+            <li>Conteúdo de formulários preenchidos (texto, números, datas, fotos, assinatura digital)</li>
+            <li>Ocorrências de manutenção (descrição, categoria, urgência, fotos, KM)</li>
+        </ul>
+
+        <h3>2.2 Dados coletados automaticamente</h3>
+        <ul>
+            <li>Identificador do dispositivo para notificações push (Firebase Cloud Messaging)</li>
+            <li>Logs técnicos e crashes (Firebase Crashlytics) — anônimos</li>
+            <li>Versão do app, modelo do aparelho, versão do Android (diagnóstico)</li>
+        </ul>
+
+        <h3>2.3 O que NÃO coletamos</h3>
+        <ul class="no-bullet">
+            <li>Localização (GPS) do dispositivo</li>
+            <li>Conteúdo de outros aplicativos</li>
+            <li>Lista de contatos</li>
+            <li>Histórico de navegação</li>
+            <li>Microfone ou áudio</li>
+            <li>Dados bancários ou financeiros</li>
+        </ul>
+
+        <h2>3. Para que usamos seus dados</h2>
+        <table>
+            <thead><tr><th>Finalidade</th><th>Base legal (LGPD)</th></tr></thead>
+            <tbody>
+                <tr><td>Permitir login no App</td><td>Execução de contrato de trabalho</td></tr>
+                <tr><td>Mostrar dados operacionais</td><td>Legítimo interesse</td></tr>
+                <tr><td>Processar formulários e ocorrências</td><td>Execução de contrato</td></tr>
+                <tr><td>Enviar notificações push</td><td>Legítimo interesse</td></tr>
+                <tr><td>Corrigir bugs e melhorar o App</td><td>Legítimo interesse</td></tr>
+                <tr><td>Auditoria e fiscalização</td><td>Cumprimento de obrigação legal</td></tr>
+            </tbody>
+        </table>
+        <p>Não usamos seus dados para publicidade, perfis comportamentais ou venda a terceiros.</p>
+
+        <h2>4. Com quem compartilhamos</h2>
+        <ul>
+            <li><strong>Google (Firebase):</strong> processador — armazena em Google Cloud na América do Sul. Sujeito à <a href="https://policies.google.com/privacy" target="_blank">Política do Google</a>.</li>
+            <li>Outros funcionários da Transportadora Hammes com permissão de acesso aos módulos correspondentes (controle por RBAC).</li>
+            <li><strong>Não vendemos</strong> seus dados a terceiros.</li>
+            <li>Compartilhamos apenas se houver obrigação legal (Justiça, fiscalização).</li>
+        </ul>
+
+        <h2>5. Onde os dados ficam armazenados</h2>
+        <ul>
+            <li>Firebase Firestore e Storage, região <code>southamerica-east1</code> (São Paulo, Brasil).</li>
+            <li>Cache local no dispositivo (criptografado pelo Android) para uso offline em campo.</li>
+            <li>Backup automático do Android desabilitado — cache do App não vai pro Google Drive.</li>
+        </ul>
+
+        <h2>6. Por quanto tempo guardamos</h2>
+        <ul>
+            <li><strong>Dados de login:</strong> enquanto você for funcionário ativo</li>
+            <li><strong>Dados operacionais</strong> (formulários, ocorrências): <strong>5 anos</strong> (retenção fiscal e trabalhista)</li>
+            <li><strong>Logs de crash:</strong> <strong>90 dias</strong></li>
+            <li>Após o prazo: anonimização ou eliminação automática</li>
+        </ul>
+
+        <h2>7. Seus direitos (LGPD)</h2>
+        <ul>
+            <li><strong>Acessar</strong> seus dados</li>
+            <li><strong>Corrigir</strong> dados incompletos ou incorretos</li>
+            <li><strong>Solicitar exclusão</strong> (sujeito a obrigações legais de retenção)</li>
+            <li><strong>Revogar consentimento</strong> para tratamento opcional</li>
+            <li><strong>Portabilidade</strong> — receber dados em formato estruturado</li>
+            <li><strong>Reclamar à <a href="https://www.gov.br/anpd/" target="_blank">ANPD</a></strong> se necessário</li>
+        </ul>
+        <p>Envie e-mail para <a href="mailto:centraldeophammes@gmail.com">centraldeophammes@gmail.com</a> com o assunto "LGPD — [seu nome]".</p>
+
+        <h2>8. Segurança</h2>
+        <ul>
+            <li>Criptografia em trânsito (HTTPS/TLS 1.3)</li>
+            <li>Autenticação Firebase com senha (e biometria do dispositivo)</li>
+            <li>Controle de acesso baseado em função (RBAC)</li>
+            <li>Lock biométrico após 5 minutos em segundo plano</li>
+            <li>Bloqueio de screenshots em telas com dados sensíveis</li>
+            <li>Backup automático do Android desabilitado</li>
+            <li>Logs sem informações sensíveis</li>
+        </ul>
+
+        <h2>9. Crianças</h2>
+        <p>O App é de uso corporativo exclusivo, restrito a maiores de 18 anos. Não coletamos intencionalmente dados de menores.</p>
+
+        <h2>10. Alterações nesta política</h2>
+        <p>Podemos atualizar esta política a qualquer momento. A versão vigente está sempre nesta URL e a data no topo é atualizada. Mudanças relevantes serão comunicadas dentro do próprio App.</p>
+
+        <h2>11. Contato</h2>
+        <ul>
+            <li><strong>E-mail:</strong> <a href="mailto:centraldeophammes@gmail.com">centraldeophammes@gmail.com</a></li>
+            <li><strong>Encarregados de Dados:</strong> Arthur Lopes e Lucas Dornelles</li>
+            <li><strong>Empresa:</strong> Transportadora Hammes Ltda</li>
+        </ul>
+
+        <footer>
+            <p>Regida pelas leis brasileiras, em especial a <strong>LGPD</strong> (Lei 13.709/2018).</p>
+            <p>© 2026 Transportadora Hammes Ltda — Todos os direitos reservados.</p>
+        </footer>
+    </div>
+</body>
+</html>
