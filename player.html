@@ -52,9 +52,20 @@
     var maxWatched = 0;
     var avisoTimeout;
 
+    console.log('CTHAMMES: videoId=[' + videoId + '] len=' + videoId.length);
+
     // Monta o src do embed só agora (com o videoId da query).
     iframe.src = YT_ORIGIN + '/embed/' + videoId +
       '?enablejsapi=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&controls=1&fs=1';
+
+    console.log('CTHAMMES: src=' + iframe.src);
+
+    iframe.addEventListener('load', function () {
+      console.log('CTHAMMES: iframe LOAD ok');
+    });
+    iframe.addEventListener('error', function () {
+      console.log('CTHAMMES: iframe ERROR ao carregar');
+    });
 
     function comando(func, args) {
       iframe.contentWindow.postMessage(
