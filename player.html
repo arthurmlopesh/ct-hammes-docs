@@ -7,26 +7,31 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
-    #player { width: 100%; height: 100%; }
+    #ytplayer { width: 100%; height: 100%; border: 0; display: block; }
     #aviso {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(220,38,38,0.95); color: #fff;
       font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 14px;
-      padding: 10px 16px; text-align: center; display: none;
+      padding: 10px 16px; text-align: center; display: none; z-index: 10;
     }
   </style>
 </head>
 <body>
-  <div id="player"></div>
+  <!--
+    iframe DIRETO de embed (não a IFrame API com YT.Player). Renderiza sem
+    depender do handshake de criação do player. A página é servida por HTTPS
+    real (GitHub Pages), então o Referer é válido e o YouTube libera o embed
+    (sem erro 152). O controle (anti-skip / fim do vídeo) usa enablejsapi +
+    postMessage, com origins reais e consistentes (youtube.com <-> github.io).
+  -->
+  <iframe id="ytplayer"
+    frameborder="0"
+    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+    allowfullscreen></iframe>
   <div id="aviso">Assista ao vídeo por completo antes de avançar.</div>
+
   <script>
-    // Página servida por HTTPS real (GitHub Pages) → Referer/origin válido,
-    // o que o YouTube exige pra liberar o embed (resolve erros 150/152/153
-    // que ocorrem com loadDataWithBaseURL em WebView).
-    //
-    // O app Android injeta `AndroidBridge` (JavascriptInterface) com:
-    //   onEnded(), onSkipBlocked(), onError(code)
-    // Se rodar fora do app (navegador), o bridge simplesmente não existe.
+    var YT_ORIGIN = 'https://www.youtube.com';
 
     function getParam(name) {
       var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
@@ -43,66 +48,19 @@
     }
 
     var videoId = getParam('v');
-    var player;
+    var iframe = document.getElementById('ytplayer');
     var maxWatched = 0;
-    var watchInterval;
     var avisoTimeout;
 
-    var tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.body.appendChild(tag);
+    // Monta o src do embed só agora (com o videoId da query).
+    iframe.src = YT_ORIGIN + '/embed/' + videoId +
+      '?enablejsapi=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&controls=1&fs=1';
 
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('player', {
-        height: '100%',
-        width: '100%',
-        videoId: videoId,
-        playerVars: {
-          'autoplay': 0,
-          'controls': 1,
-          'disablekb': 1,
-          'fs': 1,
-          'modestbranding': 1,
-          'rel': 0,
-          'iv_load_policy': 3,
-          'playsinline': 1
-        },
-        events: {
-          'onReady': onPlayerReady,
-          'onStateChange': onPlayerStateChange,
-          'onError': onPlayerError
-        }
-      });
-    }
-
-    function onPlayerReady(e) {
-      maxWatched = 0;
-      if (watchInterval) clearInterval(watchInterval);
-      // Anti-skip idêntico ao sistema web: a cada 500ms, se passou +2.5s
-      // do ponto máximo já assistido, volta.
-      watchInterval = setInterval(function () {
-        if (player && player.getCurrentTime) {
-          var cur = player.getCurrentTime();
-          if (cur > maxWatched + 2.5) {
-            player.seekTo(maxWatched, true);
-            mostrarAviso();
-            bridge('onSkipBlocked');
-          } else if (cur > maxWatched) {
-            maxWatched = cur;
-          }
-        }
-      }, 500);
-    }
-
-    function onPlayerStateChange(e) {
-      if (e.data === YT.PlayerState.ENDED) {
-        if (watchInterval) clearInterval(watchInterval);
-        bridge('onEnded');
-      }
-    }
-
-    function onPlayerError(e) {
-      bridge('onError', e.data);
+    function comando(func, args) {
+      iframe.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func: func, args: args || [] }),
+        YT_ORIGIN
+      );
     }
 
     function mostrarAviso() {
@@ -111,6 +69,48 @@
       if (avisoTimeout) clearTimeout(avisoTimeout);
       avisoTimeout = setTimeout(function () { el.style.display = 'none'; }, 2500);
     }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== YT_ORIGIN) return;
+      var d;
+      try { d = JSON.parse(e.data); } catch (_) { return; }
+      if (!d) return;
+
+      // ENDED = 0
+      if (d.event === 'onStateChange' && d.info === 0) {
+        bridge('onEnded');
+      }
+
+      // onError do player
+      if (d.event === 'onError') {
+        bridge('onError', d.info);
+      }
+
+      // infoDelivery traz currentTime periodicamente → anti-skip
+      if (d.event === 'infoDelivery' && d.info && typeof d.info.currentTime === 'number') {
+        var cur = d.info.currentTime;
+        if (cur > maxWatched + 2.5) {
+          comando('seekTo', [maxWatched, true]);
+          mostrarAviso();
+          bridge('onSkipBlocked');
+        } else if (cur > maxWatched) {
+          maxWatched = cur;
+        }
+      }
+    });
+
+    // Handshake do enablejsapi: só depois do iframe carregar (origin youtube.com
+    // já válido). Registra "listening" algumas vezes pra garantir.
+    iframe.addEventListener('load', function () {
+      var tentativas = 0;
+      var h = setInterval(function () {
+        iframe.contentWindow.postMessage(
+          JSON.stringify({ event: 'listening', id: 'ytplayer', channel: 'widget' }),
+          YT_ORIGIN
+        );
+        if (++tentativas > 20) clearInterval(h);
+      }, 500);
+    });
   </script>
 </body>
 </html>
